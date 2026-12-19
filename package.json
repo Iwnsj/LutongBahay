@@ -1,0 +1,24 @@
+{
+  "name": "lutong-bahay-landing-page",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "sync:resources": "node scripts/sync-resources.mjs",
+    "predev": "npm run sync:resources",
+    "dev": "vite",
+    "prebuild": "npm run sync:resources",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "framer-motion": "^11.18.2",
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.5"
+  }
+}

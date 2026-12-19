@@ -1,0 +1,322 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 18px);
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: clip;
+}
+
+main,
+section {
+  overflow-x: clip;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--terracotta);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-inline: clamp(16px, 4vw, 32px);
+}
+
+.section {
+  padding-block: clamp(56px, 7.5vw, 96px);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.section-header {
+  max-width: 680px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.section-header.centered {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--terracotta);
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: clamp(1.85rem, 3.6vw, 2.6rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+
+/* Reusable Buttons with refined shimmer & icon nudge */
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 24px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.96rem;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+  text-align: center;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.btn-primary {
+  background-color: var(--terracotta);
+  color: var(--text-on-terracotta);
+  box-shadow: 0 8px 20px rgba(180, 71, 36, 0.24);
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 250, 240, 0.24) 48%,
+    transparent 76%
+  );
+  transform: translateX(-125%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--terracotta-hover);
+  box-shadow: 0 12px 26px rgba(180, 71, 36, 0.32);
+}
+
+.btn-primary:hover::after {
+  transform: translateX(125%);
+}
+
+.btn-download-icon {
+  display: inline-flex;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-primary:hover .btn-download-icon {
+  transform: translateY(2px);
+}
+
+.btn-arrow-icon {
+  display: inline-flex;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:hover .btn-arrow-icon {
+  transform: translateX(3px);
+}
+
+.btn:hover .btn-arrow-down {
+  transform: translateY(2.5px);
+}
+
+.btn-secondary {
+  background-color: var(--butter);
+  color: var(--text-on-butter);
+  border-color: rgba(180, 128, 36, 0.18);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-secondary:hover {
+  background-color: var(--butter-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-compact {
+  padding: 9px 18px;
+  font-size: 0.88rem;
+  gap: 7px;
+}
+
+.btn-download-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  line-height: 1.15;
+}
+
+.btn-download-sub {
+  font-size: 0.74rem;
+  font-weight: 600;
+  opacity: 0.9;
+  margin-top: 2px;
+}
+
+/* Category Pills matching the app */
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.1;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.category-pill.merienda {
+  background-color: var(--pill-merienda-bg);
+  color: var(--pill-merienda-text);
+}
+
+.category-pill.sabaw {
+  background-color: var(--pill-sabaw-bg);
+  color: var(--pill-sabaw-text);
+}
+
+.category-pill.ulam {
+  background-color: var(--pill-ulam-bg);
+  color: var(--pill-ulam-text);
+}
+
+/* Palayok continuous gentle steam wisp animations (GPU-only) */
+.palayok-animated .palayok-steam {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: palayokSteam 3.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.palayok-animated .palayok-steam-2 {
+  animation-delay: 0.55s;
+  animation-duration: 3.5s;
+}
+
+.palayok-animated .palayok-steam-3 {
+  animation-delay: 1.15s;
+  animation-duration: 3.1s;
+}
+
+@keyframes palayokSteam {
+  0% {
+    opacity: 0.45;
+    transform: translateY(1.8px) scaleY(0.92);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateY(-2.4px) scaleY(1.06);
+  }
+  100% {
+    opacity: 0.45;
+    transform: translateY(1.8px) scaleY(0.92);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .palayok-animated .palayok-steam {
+    animation: none !important;
+    opacity: 0.85;
+    transform: none;
+  }
+}
