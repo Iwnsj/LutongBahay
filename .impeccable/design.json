@@ -1,0 +1,590 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T00:18:00+08:00",
+  "title": "Design System: Lutong Bahay",
+  "extensions": {
+    "colorMeta": {
+      "palayok-terracotta": {
+        "role": "primary",
+        "displayName": "Palayok Terracotta",
+        "canonical": "#a83e1e",
+        "tonalRamp": [
+          "#3b1207",
+          "#5a1d0c",
+          "#792913",
+          "#98361a",
+          "#a83e1e",
+          "#c96747",
+          "#e4a48d",
+          "#f8e8e2"
+        ]
+      },
+      "palayok-terracotta-deep": {
+        "role": "primary",
+        "displayName": "Palayok Terracotta Deep",
+        "canonical": "#8e3216",
+        "tonalRamp": [
+          "#331006",
+          "#50190a",
+          "#6e2510",
+          "#8e3216",
+          "#a84424",
+          "#c56f52",
+          "#dfa894",
+          "#f6e7e1"
+        ]
+      },
+      "palayok-tint": {
+        "role": "primary",
+        "displayName": "Palayok Tint",
+        "canonical": "#f6e4dc",
+        "tonalRamp": [
+          "#3c231a",
+          "#5c392c",
+          "#7e5344",
+          "#a17262",
+          "#c49889",
+          "#e0bfb3",
+          "#f6e4dc",
+          "#fbf3ef"
+        ]
+      },
+      "rice-paper": {
+        "role": "neutral",
+        "displayName": "Rice Paper",
+        "canonical": "#fcf9f4",
+        "tonalRamp": [
+          "#2d2922",
+          "#4c463d",
+          "#6d665b",
+          "#90887c",
+          "#b4aca0",
+          "#d6cfc4",
+          "#efeae1",
+          "#fcf9f4"
+        ]
+      },
+      "unbleached-linen": {
+        "role": "neutral",
+        "displayName": "Unbleached Linen",
+        "canonical": "#f3ece2",
+        "tonalRamp": [
+          "#2c261f",
+          "#4b4238",
+          "#6c6154",
+          "#8f8273",
+          "#b2a596",
+          "#d4c9bc",
+          "#ebe2d6",
+          "#f7f3ec"
+        ]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Surface Raised",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#666666",
+          "#8a8a8a",
+          "#adadad",
+          "#d1d1d1",
+          "#ededed",
+          "#ffffff"
+        ]
+      },
+      "roasted-espresso": {
+        "role": "neutral",
+        "displayName": "Roasted Espresso",
+        "canonical": "#231b16",
+        "tonalRamp": [
+          "#19130f",
+          "#231b16",
+          "#3d312a",
+          "#5c4d44",
+          "#7e6e64",
+          "#a3948a",
+          "#cac0b8",
+          "#eeeae6"
+        ]
+      },
+      "espresso-card": {
+        "role": "neutral",
+        "displayName": "Espresso Card",
+        "canonical": "#2d231d",
+        "tonalRamp": [
+          "#1b1511",
+          "#2d231d",
+          "#473931",
+          "#66564c",
+          "#88776d",
+          "#ac9c92",
+          "#d0c5be",
+          "#f0ece9"
+        ]
+      },
+      "espresso-soft": {
+        "role": "neutral",
+        "displayName": "Espresso Soft",
+        "canonical": "#56473e",
+        "tonalRamp": [
+          "#261e1a",
+          "#3d322b",
+          "#56473e",
+          "#746359",
+          "#95847a",
+          "#b7a9a0",
+          "#d8cfc9",
+          "#f2eeeb"
+        ]
+      },
+      "warm-cream": {
+        "role": "neutral",
+        "displayName": "Warm Cream",
+        "canonical": "#e2d7cb",
+        "tonalRamp": [
+          "#2b251f",
+          "#483f36",
+          "#685c51",
+          "#8a7d71",
+          "#ad9f92",
+          "#cdc2b6",
+          "#e2d7cb",
+          "#f5f0ea"
+        ]
+      },
+      "hairline-sand": {
+        "role": "neutral",
+        "displayName": "Hairline Sand",
+        "canonical": "#dfd4c6",
+        "tonalRamp": [
+          "#2b251e",
+          "#483f34",
+          "#685c4e",
+          "#8a7c6d",
+          "#ad9f8f",
+          "#cdc1b2",
+          "#dfd4c6",
+          "#f5f1ea"
+        ]
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "#c8b8a6",
+        "tonalRamp": [
+          "#2b241d",
+          "#483d32",
+          "#685a4b",
+          "#8a7968",
+          "#ac9b89",
+          "#c8b8a6",
+          "#e2d8cc",
+          "#f5f0ea"
+        ]
+      },
+      "bezel-dark": {
+        "role": "neutral",
+        "displayName": "Bezel Dark",
+        "canonical": "#221a16",
+        "tonalRamp": [
+          "#18120f",
+          "#221a16",
+          "#3d312b",
+          "#5c4d45",
+          "#7e6e65",
+          "#a3948b",
+          "#cabfb8",
+          "#eeeae7"
+        ]
+      },
+      "bezel-edge": {
+        "role": "neutral",
+        "displayName": "Bezel Edge",
+        "canonical": "#3d3029",
+        "tonalRamp": [
+          "#1e1714",
+          "#3d3029",
+          "#57473e",
+          "#76645a",
+          "#97847a",
+          "#b8a9a0",
+          "#d8cec8",
+          "#f2eeeb"
+        ]
+      },
+      "ulam-clay-bg": {
+        "role": "secondary",
+        "displayName": "Ulam Clay Fill",
+        "canonical": "#f7dfd7",
+        "tonalRamp": [
+          "#3f2119",
+          "#60362b",
+          "#835042",
+          "#a77060",
+          "#c99687",
+          "#e3bdb1",
+          "#f7dfd7",
+          "#fcf1ed"
+        ]
+      },
+      "ulam-clay-ink": {
+        "role": "secondary",
+        "displayName": "Ulam Clay Ink",
+        "canonical": "#7d2c15",
+        "tonalRamp": [
+          "#331006",
+          "#541c0c",
+          "#7d2c15",
+          "#9c4024",
+          "#ba5f42",
+          "#d4886e",
+          "#e9b7a6",
+          "#f8eae5"
+        ]
+      },
+      "sabaw-leaf-bg": {
+        "role": "secondary",
+        "displayName": "Sabaw Leaf Fill",
+        "canonical": "#dcece0",
+        "tonalRamp": [
+          "#1a2f21",
+          "#2d4c37",
+          "#446c51",
+          "#618e70",
+          "#85b093",
+          "#afd0ba",
+          "#dcece0",
+          "#eff6f1"
+        ]
+      },
+      "sabaw-leaf-ink": {
+        "role": "secondary",
+        "displayName": "Sabaw Leaf Ink",
+        "canonical": "#1e462a",
+        "tonalRamp": [
+          "#102918",
+          "#1e462a",
+          "#316540",
+          "#49855a",
+          "#69a67a",
+          "#92c39f",
+          "#c1dec8",
+          "#eaf4ec"
+        ]
+      },
+      "sabaw-leaf-border": {
+        "role": "secondary",
+        "displayName": "Sabaw Leaf Border",
+        "canonical": "#aac9b2",
+        "tonalRamp": [
+          "#1b3021",
+          "#2f4e38",
+          "#466e52",
+          "#639071",
+          "#85b092",
+          "#aac9b2",
+          "#d2e4d6",
+          "#eef5f0"
+        ]
+      },
+      "merienda-gold-bg": {
+        "role": "secondary",
+        "displayName": "Merienda Gold Fill",
+        "canonical": "#f6e4b4",
+        "tonalRamp": [
+          "#3b2f12",
+          "#5c4a1f",
+          "#7f6831",
+          "#a38948",
+          "#c6ac68",
+          "#e2cb8d",
+          "#f6e4b4",
+          "#fbf4df"
+        ]
+      },
+      "merienda-gold-ink": {
+        "role": "secondary",
+        "displayName": "Merienda Gold Ink",
+        "canonical": "#4a350e",
+        "tonalRamp": [
+          "#2c1f07",
+          "#4a350e",
+          "#6c501b",
+          "#8f6e2f",
+          "#b2904c",
+          "#cfb478",
+          "#e6d5ac",
+          "#f7f0df"
+        ]
+      },
+      "merienda-gold-border": {
+        "role": "secondary",
+        "displayName": "Merienda Gold Border",
+        "canonical": "#c9a75a",
+        "tonalRamp": [
+          "#35290d",
+          "#554318",
+          "#786027",
+          "#9d803b",
+          "#c9a75a",
+          "#dcbf7f",
+          "#ede0bd",
+          "#f8f3e4"
+        ]
+      },
+      "merienda-gold-hover": {
+        "role": "secondary",
+        "displayName": "Merienda Gold Hover",
+        "canonical": "#f1d997",
+        "tonalRamp": [
+          "#392c0e",
+          "#5a471a",
+          "#7e652a",
+          "#a28640",
+          "#c6aa5e",
+          "#e2c882",
+          "#f1d997",
+          "#faf2db"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero h1 title (Lutong Bahay) only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2 anchors across the editorial spine and install slab."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Workbench dish titles, brand wordmark, and sub-panel headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Editorial explanations, install steps, and cooking instructions."
+      },
+      "body-lead": {
+        "displayName": "Body Lead",
+        "purpose": "Hero introductory context statement."
+      },
+      "label": {
+        "displayName": "Label & Metadata",
+        "purpose": "Category tags, timing strips, counts, release specs, and step indices with tabular numerals."
+      }
+    },
+    "shadows": [
+      {
+        "name": "device",
+        "value": "0 22px 46px rgba(35, 27, 22, 0.14), 0 4px 12px rgba(35, 27, 22, 0.07)",
+        "purpose": "Grounds full-size Android PhoneFrame showcases on Unbleached Linen stages."
+      },
+      {
+        "name": "filmstrip",
+        "value": "0 12px 26px rgba(35, 27, 22, 0.14)",
+        "purpose": "Lifts miniature 168px filmstrip bezels inside the horizontal contact strip."
+      },
+      {
+        "name": "card",
+        "value": "0 10px 28px rgba(35, 27, 22, 0.06)",
+        "purpose": "Subtly separates raised interactive KusinaWorkbench panels from their linen surround."
+      },
+      {
+        "name": "button-bevel",
+        "value": "inset 0 0.11em 0.08em -0.04em rgb(255 255 255 / 0.34), inset 0 -0.16em 0.1em -0.04em rgb(0 0 0 / 0.24), 0 0.13em 0.24em rgb(35 27 22 / 0.16)",
+        "purpose": "Provides tactile physical bevel depth on the primary terracotta CTA."
+      },
+      {
+        "name": "mobile-drawer",
+        "value": "0 12px 32px rgba(24, 18, 15, 0.22)",
+        "purpose": "Elevates the mobile navigation dropdown menu."
+      },
+      {
+        "name": "lightbox",
+        "value": "0 24px 64px rgba(0, 0, 0, 0.35)",
+        "purpose": "Separates the full-size screenshot dialog above the dimmed backdrop."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-tactile",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Phone frame hover lift (200-280ms), hero peek rotation, and CTA hover."
+      },
+      {
+        "name": "ease-out-button",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Primary terracotta button bevel lift (230ms) and press snap (90ms)."
+      },
+      {
+        "name": "duration-micro",
+        "value": "160ms",
+        "purpose": "Color, border, and background transitions on chips, links, and checklist rows."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce -> 0.01ms",
+        "purpose": "Global accessibility guard disabling scroll-behavior and animation durations."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "480px"
+      },
+      {
+        "name": "nav-collapse",
+        "value": "600px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "table-reflow",
+        "value": "700px"
+      },
+      {
+        "name": "md",
+        "value": "860px"
+      },
+      {
+        "name": "lg",
+        "value": "900px"
+      },
+      {
+        "name": "workbench-stack",
+        "value": "960px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Terracotta Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Tactile terracotta CTA for hero and APK download actions.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Download Android APK</button>",
+      "css": ".ds-btn-primary { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 12px 24px; border: 0; border-radius: 10px; background: var(--mark, #a83e1e); color: #ffffff; font-family: var(--font-sans, 'Instrument Sans', system-ui, sans-serif); font-size: 1rem; font-weight: 560; line-height: 1.25; cursor: pointer; box-shadow: inset 0 2px 1px -1px rgba(255,255,255,0.34), inset 0 -3px 2px -1px rgba(0,0,0,0.24), 0 2px 4px rgba(35,27,22,0.16); transition: transform 230ms cubic-bezier(0.23,1,0.32,1), background-color 180ms ease-out; } .ds-btn-primary:hover { background: var(--mark-hover, #8e3216); transform: translateY(-1px); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2.5px solid var(--ink, #231b16); outline-offset: 3px; }"
+    },
+    {
+      "name": "Inverted Paper CTA",
+      "kind": "button",
+      "refersTo": "button-inverted",
+      "description": "High-contrast Rice Paper CTA used on Roasted Espresso closing slabs.",
+      "html": "<div class=\"ds-slab-wrap\"><button type=\"button\" class=\"ds-btn-inverted\">Download Lutong Bahay APK (5.3 MB)</button></div>",
+      "css": ".ds-slab-wrap { background: var(--ink, #231b16); padding: 16px; border-radius: 16px; display: inline-block; } .ds-btn-inverted { display: inline-flex; align-items: center; justify-content: center; min-height: 51px; padding: 12px 24px; border: 0; border-radius: 10px; background: var(--paper, #fcf9f4); color: var(--ink, #231b16); font-family: var(--font-sans, 'Instrument Sans', system-ui, sans-serif); font-size: 1rem; font-weight: 600; cursor: pointer; box-shadow: 0 10px 26px rgba(0,0,0,0.18); transition: transform 180ms cubic-bezier(0.22,1,0.36,1), opacity 160ms ease; } .ds-btn-inverted:hover { transform: translateY(-1px); opacity: 0.94; } .ds-btn-inverted:active { transform: translateY(0); } .ds-btn-inverted:focus-visible { outline: 2.5px solid var(--paper, #fcf9f4); outline-offset: 3px; }"
+    },
+    {
+      "name": "Palengke Sync Button",
+      "kind": "button",
+      "refersTo": "button-sync",
+      "description": "Merienda Gold utility trigger exporting unchecked ingredients to the Palengke List.",
+      "html": "<button type=\"button\" class=\"ds-btn-sync\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 11-1 9\"/><path d=\"m19 11-4-7\"/><path d=\"M2 11h20\"/><path d=\"m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4\"/><path d=\"M4.5 15.5h15\"/><path d=\"m5 11 4-7\"/><path d=\"m9 11 1 9\"/></svg><span>Add 8 Unchecked to Palengke List</span></button>",
+      "css": ".ds-btn-sync { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 10px; border: 1px solid #c9a75a; background: var(--merienda-bg, #f6e4b4); color: var(--merienda-ink, #4a350e); font-family: var(--font-sans, 'Instrument Sans', system-ui, sans-serif); font-size: 0.92rem; font-weight: 600; cursor: pointer; transition: background-color 160ms ease; } .ds-btn-sync:hover { background: #f1d997; } .ds-btn-sync:active { transform: translateY(1px); } .ds-btn-sync:focus-visible { outline: 2.5px solid var(--mark, #a83e1e); outline-offset: 3px; }"
+    },
+    {
+      "name": "Filter Choice Chips",
+      "kind": "chip",
+      "refersTo": "chip-choice",
+      "description": "Interactive 44px pill filters for Anong Ulam categories and starter dish switching.",
+      "html": "<div class=\"ds-chip-row\"><button type=\"button\" class=\"ds-chip ds-chip-active\" aria-pressed=\"true\">All</button><button type=\"button\" class=\"ds-chip\" aria-pressed=\"false\">Ulam</button><button type=\"button\" class=\"ds-chip\" aria-pressed=\"false\">Sabaw</button><button type=\"button\" class=\"ds-chip\" aria-pressed=\"false\">Merienda</button></div>",
+      "css": ".ds-chip-row { display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--line-strong, #c8b8a6); background: var(--surface-raised, #ffffff); color: var(--ink, #231b16); font-family: var(--font-sans, 'Instrument Sans', system-ui, sans-serif); font-size: 0.92rem; font-weight: 540; cursor: pointer; transition: border-color 160ms ease, background-color 160ms ease; } .ds-chip:hover { border-color: var(--mark, #a83e1e); } .ds-chip:focus-visible { outline: 2.5px solid var(--mark, #a83e1e); outline-offset: 3px; } .ds-chip-active { background: var(--ink, #231b16); border-color: var(--ink, #231b16); color: var(--paper, #fcf9f4); }"
+    },
+    {
+      "name": "Dish Category Tags",
+      "kind": "chip",
+      "description": "Non-interactive semantic category pills matching the Android app's Ulam, Sabaw, and Merienda fills.",
+      "html": "<div class=\"ds-tag-row\"><span class=\"ds-tag ds-tag-ulam\">Ulam</span><span class=\"ds-tag ds-tag-sabaw\">Sabaw</span><span class=\"ds-tag ds-tag-merienda\">Merienda</span></div>",
+      "css": ".ds-tag-row { display: flex; gap: 8px; flex-wrap: wrap; } .ds-tag { display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px; font-family: var(--font-sans, 'Instrument Sans', system-ui, sans-serif); font-size: 0.8rem; font-weight: 600; line-height: 1.2; } .ds-tag-ulam { background: var(--ulam-bg, #f7dfd7); color: var(--ulam-ink, #7d2c15); } .ds-tag-sabaw { background: var(--sabaw-bg, #dcece0); color: var(--sabaw-ink, #1e462a); } .ds-tag-merienda { background: var(--merienda-bg, #f6e4b4); color: var(--merienda-ink, #4a350e); }"
+    },
+    {
+      "name": "Palengke Quick-Add Input",
+      "kind": "input",
+      "refersTo": "input-palengke",
+      "description": "44px Rice Paper staple input paired with a terracotta Add action.",
+      "html": "<div class=\"ds-palengke-bar\"><input type=\"text\" class=\"ds-input\" placeholder=\"Add item (e.g., Mantika, Patis)\" aria-label=\"Add staple\" /><button type=\"button\" class=\"ds-add-btn\">Add</button></div>",
+      "css": ".ds-palengke-bar { display: flex; gap: 8px; max-width: 360px; } .ds-input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line-strong, #c8b8a6); background: var(--paper, #fcf9f4); color: var(--ink, #231b16); font-family: var(--font-sans, 'Instrument Sans', system-ui, sans-serif); font-size: 0.94rem; } .ds-input::placeholder { color: var(--ink-soft, #56473e); } .ds-input:focus-visible { outline: 2.5px solid var(--mark, #a83e1e); outline-offset: 2px; } .ds-add-btn { min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--mark, #a83e1e); color: #ffffff; font-family: var(--font-sans, 'Instrument Sans', system-ui, sans-serif); font-size: 0.94rem; font-weight: 560; cursor: pointer; } .ds-add-btn:hover { background: var(--mark-hover, #8e3216); } .ds-add-btn:focus-visible { outline: 2.5px solid var(--ink, #231b16); outline-offset: 2px; }"
+    },
+    {
+      "name": "Editorial Top Navigation",
+      "kind": "nav",
+      "description": "Full-width hairline navigation pairing the custom Palayok brand mark with 44px section anchors.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Primary\"><a href=\"#top\" class=\"ds-brand\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 64 64\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"32\" cy=\"34\" r=\"22\" fill=\"#ECE2CE\"/><path d=\"M42.5 27.5C45.2 24.4 50.2 24.6 51.8 28.4C49.4 31.8 45.2 31.4 42.5 27.5Z\" fill=\"#4B7A3F\"/><path d=\"M14 31.5H50C50 43.4 41.9 51.5 32 51.5C22.1 51.5 14 43.4 14 31.5Z\" fill=\"#8E3A1D\"/><rect x=\"11\" y=\"28\" width=\"42\" height=\"5.4\" rx=\"2.7\" fill=\"#B44724\"/></svg><span>Lutong Bahay</span></a><div class=\"ds-nav-links\"><a href=\"#kitchen-demo\">Demo</a><a href=\"#screens\">Screens</a><a href=\"#install\">Install</a></div></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--line, #dfd4c6); font-family: var(--font-sans, 'Instrument Sans', system-ui, sans-serif); } .ds-brand { display: inline-flex; align-items: center; gap: 8px; font-size: 1.15rem; font-weight: 680; color: var(--mark, #a83e1e); text-decoration: none; letter-spacing: -0.015em; } .ds-nav-links { display: inline-flex; gap: 22px; } .ds-nav-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-soft, #56473e); font-size: 0.96rem; font-weight: 500; text-decoration: none; transition: color 160ms ease; } .ds-nav-links a:hover { color: var(--mark, #a83e1e); } .ds-nav-links a:focus-visible, .ds-brand:focus-visible { outline: 2.5px solid var(--mark, #a83e1e); outline-offset: 3px; }"
+    },
+    {
+      "name": "Workbench Recipe Card",
+      "kind": "card",
+      "refersTo": "card-workbench",
+      "description": "Raised white workspace panel housing recipe timing strips, checklists, and Sabaw Leaf completed steps.",
+      "html": "<div class=\"ds-wb-card\"><div class=\"ds-wb-head\"><span class=\"ds-wb-title\">Lumpiang Shanghai</span><span class=\"ds-wb-pill\">Merienda</span></div><div class=\"ds-wb-timing\"><div><span>Prep</span><strong>25 min</strong></div><div><span>Cook</span><strong>15 min</strong></div><div><span>Total</span><strong>40 min</strong></div></div><div class=\"ds-wb-step\"><span>Step 1</span><p>Combine ground pork, carrot, singkamas, and seasoning until evenly mixed.</p></div></div>",
+      "css": ".ds-wb-card { background: var(--surface-raised, #ffffff); border: 1px solid var(--line, #dfd4c6); border-radius: 16px; padding: 20px; box-shadow: 0 10px 28px rgba(35,27,22,0.06); font-family: var(--font-sans, 'Instrument Sans', system-ui, sans-serif); color: var(--ink, #231b16); max-width: 380px; } .ds-wb-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; } .ds-wb-title { font-size: 1.2rem; font-weight: 580; } .ds-wb-pill { padding: 4px 11px; border-radius: 999px; background: var(--merienda-bg, #f6e4b4); color: var(--merienda-ink, #4a350e); font-size: 0.78rem; font-weight: 600; } .ds-wb-timing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px; border-radius: 10px; background: var(--paper, #fcf9f4); border: 1px solid var(--line, #dfd4c6); margin-bottom: 12px; font-variant-numeric: tabular-nums; } .ds-wb-timing span { display: block; font-size: 0.75rem; color: var(--ink-soft, #56473e); } .ds-wb-timing strong { font-size: 0.92rem; font-weight: 600; } .ds-wb-step { display: flex; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--sabaw-bg, #dcece0); border: 1px solid #aac9b2; color: var(--sabaw-ink, #1e462a); font-size: 0.88rem; line-height: 1.45; } .ds-wb-step span { font-weight: 650; white-space: nowrap; } .ds-wb-step p { margin: 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Kusina Ledger",
+    "overview": "Lutong Bahay reads like a well-kept Filipino kitchen notebook paired with a straightforward hardware manual. Warm paper planes, ruled hairlines, and crisp photography of the actual Android app do the convincing—never marketing gloss, ad-heavy food-blog clutter, or generic SaaS templates. Every element serves a cook deciding *ulam*, checking ingredients beside the stove, or downloading the offline APK before a *palengke* run.\n\nStructure relies on calm tonal stepping from Rice Paper to Unbleached Linen and a single terracotta ink mark drawn directly from clay *palayok* cookware. When contrast needs to anchor the page—as in the closing Android install slab or phone hardware bezels—Roasted Espresso absorbs glare and lets pale paper typography and real Android screenshots carry focus. Neon gradients, decorative glass blur, fabricated review stars, and eyebrow kickers above headings are explicitly rejected.",
+    "keyCharacteristics": [
+      "Print-inspired `1280px` editorial spine organized by crisp `1px` warm sand hairlines instead of heavy drop-shadowed card walls",
+      "Authentic palette sampled directly from the Android app's warm light and evening dark surfaces",
+      "Single-family `Instrument Sans` typography scaled cleanly by weight, tight display tracking, and tabular numerals",
+      "Real Android device artifacts (`PhoneFrame`, 9-screen filmstrip, and live `KusinaWorkbench`) presented at legible, inspectable sizes",
+      "Grounded `44px` touch targets and transparent sideloading hierarchy built for both desktop review and Android mobile installs"
+    ],
+    "rules": [
+      {
+        "name": "The Warm Paper Ground Rule",
+        "body": "Keep the page canvas in Rice Paper (`#fcf9f4`) and step recessed stages to Unbleached Linen (`#f3ece2`); never drop pure cool grays (`#f5f5f5`, `#888888`) onto warm paper or espresso surfaces.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dish-Tag Coding Rule",
+        "body": "Reserve Ulam Clay, Sabaw Leaf, and Merienda Gold strictly for recipe categories and direct kitchen-state feedback (completed steps and Palengke sync)—never as decorative marketing badges.",
+        "section": "colors"
+      },
+      {
+        "name": "The Evening Espresso Contrast Rule",
+        "body": "On Roasted Espresso (`#231b16`) surfaces, pair primary text in Rice Paper (`#fcf9f4`) and secondary copy in Warm Cream (`#e2d7cb`) with `rgba(252, 249, 244, 0.16)` hairlines so dark surfaces feel like warm evening kitchen lighting rather than stark black.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single-Family Rhythm Rule",
+        "body": "Build hierarchy through scale, `560`–`680` weight steps, and `-0.025em` to `-0.032em` display tracking in `Instrument Sans`—never add a second decorative display serif or fake monospace styling.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Kitchen Numerals Rule",
+        "body": "Apply `font-variant-numeric: tabular-nums` to all timers, ingredient counts, release sizes (`5.3 MB`), and numbered install steps so live ticks and metadata never jitter horizontally.",
+        "section": "typography"
+      },
+      {
+        "name": "The Earned Shadow Rule",
+        "body": "Use tonal background shifts and `1px` Hairline Sand borders for layout grouping; apply ambient warm shadows only to hardware bezels, interactive workbench panels, primary buttons, and modal overlays.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the page grounded in Rice Paper (`#fcf9f4`) with Unbleached Linen (`#f3ece2`) stages and `1px solid #dfd4c6` dividers aligned to the `1280px` spine.",
+      "Do showcase real Android screenshots inside concentric dark bezels (`30px` outer / `23px` inner radius) with keyboard-accessible lightbox inspection.",
+      "Do preserve `Instrument Sans` across all roles, using `-0.032em` / `-0.025em` display tracking and `tabular-nums` on timers, counts, and APK specs.",
+      "Do pair Roasted Espresso (`#231b16`) dark surfaces exclusively with Rice Paper (`#fcf9f4`) headings and Warm Cream (`#e2d7cb`) secondary text.",
+      "Do maintain `44px` minimum tap targets, visible `:focus-visible` rings, and `prefers-reduced-motion: reduce` overrides on all transitions."
+    ],
+    "donts": [
+      "Don't place kicker or eyebrow labels above headings (`<h1>`, `<h2>`, or card titles).",
+      "Don't introduce cool neutral grays, neon gradients, gradient text, decorative glass blur, or one-sided accent border bars.",
+      "Don't fabricate user testimonials, star ratings, download counts, or Google Play badges—rely on the 9 real screenshots, honest preview labels, and plain APK specs.",
+      "Don't scatter drop shadows onto static containers or nest cards inside cards; reserve shadows for hardware bezels, workbench panels, primary buttons, and overlays.",
+      "Don't strip out authentic Tagalog culinary terminology (*Anong Ulam?*, *Palengke List*, *Kusinero*, *Ulam*, *Sabaw*, *Merienda*, *Panghimagas*) or use generic icons in place of the custom `PalayokIcon`."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "e5f4fc6df8dfbf6122526f754048698720f03bede481d3b99b26d0abddeaf40f"
+  }
+}

@@ -1,46 +1,80 @@
-import { useCallback, useEffect, useState } from 'react';
-import { MotionConfig } from 'framer-motion';
-import Navbar from './components/Navbar';
-import HeroSection from './components/HeroSection';
-import FeaturesSection from './components/FeaturesSection';
-import WalkthroughSection from './components/WalkthroughSection';
-import AnongUlamWidget from './components/AnongUlamWidget';
-import GallerySection from './components/GallerySection';
-import InstallSection from './components/InstallSection';
-import Footer from './components/Footer';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Menu, X } from 'lucide-react';
+import PalayokIcon from './components/PalayokIcon';
+import PhoneFrame from './components/PhoneFrame';
+import KusinaWorkbench from './components/KusinaWorkbench';
 import LightboxModal from './components/LightboxModal';
-import { SCREENSHOTS } from './data/appData';
-
-const ALL_SCREENSHOTS = Object.values(SCREENSHOTS);
+import {
+  ALL_SCREENSHOTS,
+  SCREENSHOTS,
+  SETTINGS_LIST,
+  STARTER_RECORDS,
+} from './data/appData';
+import { APK_DOWNLOAD_URL, APK_FILENAME, APK_SIZE_LABEL, APP_VERSION } from './config';
 
 export default function App() {
-  const [theme, setTheme] = useState(() => {
-    try {
-      const saved = window.localStorage.getItem('lutong-bahay-theme');
-      return saved === 'dark' ? 'dark' : 'light';
-    } catch {
-      return 'light';
-    }
-  });
-
   const [lightboxIndex, setLightboxIndex] = useState(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [filmstripScroll, setFilmstripScroll] = useState({ left: false, right: true });
+
+  const navRef = useRef(null);
+  const menuToggleRef = useRef(null);
+  const filmstripRef = useRef(null);
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    try {
-      window.localStorage.setItem('lutong-bahay-theme', theme);
-    } catch {
-      // Ignore storage errors in restricted environments
-    }
+    if (!menuOpen) return undefined;
 
-    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-    if (themeColorMeta) {
-      themeColorMeta.setAttribute('content', theme === 'dark' ? '#181310' : '#FFFBF7');
-    }
-  }, [theme]);
+    const onKey = (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        menuToggleRef.current?.focus();
+      }
+    };
+    const onPointerDown = (event) => {
+      if (navRef.current && !navRef.current.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    };
+    const onFocusIn = (event) => {
+      if (navRef.current && !navRef.current.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    };
 
-  const handleToggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    window.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('focusin', onFocusIn);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('focusin', onFocusIn);
+    };
+  }, [menuOpen]);
+
+  const updateFilmstripScroll = useCallback(() => {
+    const el = filmstripRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    setFilmstripScroll({
+      left: el.scrollLeft > 4,
+      right: maxScroll - el.scrollLeft > 4,
+    });
+  }, []);
+
+  useEffect(() => {
+    updateFilmstripScroll();
+    window.addEventListener('resize', updateFilmstripScroll);
+    return () => window.removeEventListener('resize', updateFilmstripScroll);
+  }, [updateFilmstripScroll]);
+
+  const handleScrollFilmstrip = useCallback((direction) => {
+    const el = filmstripRef.current;
+    if (!el) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollBy({
+      left: direction * 368,
+      behavior: reduced ? 'auto' : 'smooth',
+    });
   }, []);
 
   const handleOpenScreenshot = useCallback((screenshot) => {
@@ -53,17 +87,438 @@ export default function App() {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <Navbar theme={theme} onToggleTheme={handleToggleTheme} />
-      <main>
-        <HeroSection onOpenScreenshot={handleOpenScreenshot} />
-        <FeaturesSection />
-        <WalkthroughSection onOpenScreenshot={handleOpenScreenshot} />
-        <AnongUlamWidget />
-        <GallerySection onOpenScreenshot={handleOpenScreenshot} />
-        <InstallSection />
+    <>
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+
+      <main id="main-content">
+        {/* Section 1: Opening */}
+        <section id="top" className="hero-opening" aria-labelledby="page-title">
+          <nav className="hero-nav" ref={navRef} aria-label="Primary navigation">
+            <a href="#top" rel="home" className="hero-brand" onClick={() => setMenuOpen(false)}>
+              <PalayokIcon size={28} animated={false} />
+              <span>Lutong Bahay</span>
+            </a>
+
+            <div className="hero-nav-links">
+              <a href="#kitchen-demo">Demo</a>
+              <a href="#screens">Screens</a>
+              <a href="#install">Install</a>
+            </div>
+
+            <button
+              ref={menuToggleRef}
+              type="button"
+              className="menu-mobile-toggle"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav-panel"
+              onClick={() => setMenuOpen((prev) => !prev)}
+            >
+              <span>Menu</span>
+              {menuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+            </button>
+
+            {menuOpen ? (
+              <div id="mobile-nav-panel" className="menu-mobile-panel">
+                <a href="#kitchen-demo" onClick={() => setMenuOpen(false)}>
+                  Demo
+                </a>
+                <a href="#screens" onClick={() => setMenuOpen(false)}>
+                  Screens
+                </a>
+                <a href="#install" onClick={() => setMenuOpen(false)}>
+                  Install
+                </a>
+              </div>
+            ) : null}
+          </nav>
+
+          <div className="hero-grid">
+            <div className="hero-copy">
+              <h1 id="page-title" className="hero-title">
+                Lutong Bahay
+              </h1>
+              <p className="hero-lead">
+                Offline Filipino recipe inventory for Android. Decide dinner with Anong Ulam, track
+                cooking steps live beside the stove, and send missing ingredients straight to your
+                Palengke List.
+              </p>
+              <div className="hero-actions">
+                <a href="#install" className="ts-button">
+                  Download Android APK
+                </a>
+                <a href="#kitchen-demo" className="text-link">
+                  Try the live demo
+                </a>
+              </div>
+              <ul className="hero-facts" aria-label="Release details">
+                <li>
+                  <strong>100% offline</strong> SQLite storage
+                </li>
+                <li>
+                  <strong>{APP_VERSION}</strong> · {APK_SIZE_LABEL} APK
+                </li>
+                <li>
+                  <strong>No account</strong> · No ads
+                </li>
+              </ul>
+            </div>
+
+            <div className="hero-stage">
+              <div className="hero-phones">
+                <div className="hero-phone-main">
+                  <PhoneFrame
+                    screenshot={SCREENSHOTS.inventory}
+                    onOpen={handleOpenScreenshot}
+                    priority
+                  />
+                </div>
+                <div className="hero-phone-peek">
+                  <PhoneFrame
+                    screenshot={SCREENSHOTS.randomizerResult}
+                    onOpen={handleOpenScreenshot}
+                    priority
+                    sizes="(max-width: 860px) 180px, 220px"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Sections 2–8: Editorial 1280px Hairline Spine */}
+        <div className="story-flow">
+          <section className="story-section" aria-labelledby="scope-heading">
+            <div className="story-split-head">
+              <h2 id="scope-heading" className="story-heading">
+                Offline by default
+              </h2>
+              <p className="story-copy">
+                Every recipe, dish photo, ingredient checkmark, and market item lives in local
+                SQLite storage on your Android phone. Open your collection beside the stove or
+                inside a crowded palengke with no signal and no account.
+              </p>
+            </div>
+          </section>
+
+          <section id="kitchen-demo" className="story-section" aria-labelledby="demo-heading">
+            <div className="story-split-head">
+              <h2 id="demo-heading" className="story-heading">
+                Decide, cook, and shop in one flow
+              </h2>
+              <div className="story-inline-action">
+                <p className="story-copy">
+                  Interactive web preview using the three starter dishes shown in the Android app.
+                  In the APK, every dish you add joins the same Anong Ulam pool and Palengke sync.
+                </p>
+                <a href="#install" className="text-link">
+                  Get the offline APK ({APK_SIZE_LABEL})
+                </a>
+              </div>
+            </div>
+            <KusinaWorkbench />
+          </section>
+
+          <section
+            id="anong-ulam-screens"
+            className="story-section"
+            aria-labelledby="records-heading"
+          >
+            <div className="story-editorial">
+              <div className="story-sticky-col">
+                <h2 id="records-heading" className="story-heading">
+                  Three starter dishes ready on install
+                </h2>
+                <p className="story-copy">
+                  Narrow by All, Ulam, Sabaw, Merienda, or Panghimagas in the Anong Ulam? sheet,
+                  then roll a dish and jump straight into Cook This or shuffle again.
+                </p>
+                <div className="recipe-table-wrap">
+                  <table className="recipe-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Dish</th>
+                        <th scope="col">Category</th>
+                        <th scope="col">Time</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {STARTER_RECORDS.map((row) => (
+                        <tr key={row.dish}>
+                          <td>{row.dish}</td>
+                          <td>
+                            <span className={`dish-tag ${row.category.toLowerCase()}`}>
+                              {row.category}
+                            </span>
+                          </td>
+                          <td>{row.timing}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div className="story-stage">
+                <div className="story-phone-duo">
+                  <figure className="screen-figure">
+                    <PhoneFrame
+                      screenshot={SCREENSHOTS.randomizerPrompt}
+                      onOpen={handleOpenScreenshot}
+                    />
+                    <figcaption>
+                      <strong>Anong Ulam? filter sheet.</strong> Choose a category before tapping
+                      Pick for Me.
+                    </figcaption>
+                  </figure>
+
+                  <figure className="screen-figure">
+                    <PhoneFrame
+                      screenshot={SCREENSHOTS.randomizerResult}
+                      onOpen={handleOpenScreenshot}
+                    />
+                    <figcaption>
+                      <strong>Rolled dinner pick.</strong> Chicken Adobo opens with 55 min total
+                      time and{'\u00A0'}4{'\u00A0'}servings.
+                    </figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section
+            id="cooking-detail"
+            className="story-section"
+            aria-label="Step-by-step recipe view"
+          >
+            <div className="story-editorial">
+              <div className="story-sticky-col">
+                <h2 className="story-heading">Step-by-step beside the stove</h2>
+                <p className="story-copy">
+                  On each recipe screen, Prep, Cook, Total time, and Servings stay visible right
+                  above the live ingredient checklist. Scroll down to send unchecked items to your
+                  Palengke List, run the built-in Cooking Timer, and tap each numbered instruction
+                  card complete as you cook.
+                </p>
+              </div>
+
+              <div className="story-stage">
+                <div className="story-phone-duo">
+                  <PhoneFrame screenshot={SCREENSHOTS.recipeTop} onOpen={handleOpenScreenshot} />
+                  <PhoneFrame screenshot={SCREENSHOTS.recipeBottom} onOpen={handleOpenScreenshot} />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="palengke-screens" className="story-section" aria-label="Palengke List views">
+            <div className="story-split-head">
+              <h2 className="story-heading">Built for the palengke</h2>
+              <p className="story-copy">
+                Add everyday staples manually or export missing recipe ingredients in one tap so
+                every market trip stays organized offline.
+              </p>
+            </div>
+
+            <div className="story-compare-grid">
+              <div className="story-compare-card">
+                <PhoneFrame screenshot={SCREENSHOTS.palengkeEmpty} onOpen={handleOpenScreenshot} />
+                <div className="story-compare-copy">
+                  <h3>Quick staple entry</h3>
+                  <p>
+                    Need mantika, patis, or garlic between recipes? Type everyday staples straight
+                    into the quick-add field at the top of the Palengke List.
+                  </p>
+                </div>
+              </div>
+
+              <div className="story-compare-card">
+                <PhoneFrame
+                  screenshot={SCREENSHOTS.palengkePopulated}
+                  onOpen={handleOpenScreenshot}
+                />
+                <div className="story-compare-copy">
+                  <h3>Grouped by dish</h3>
+                  <p>
+                    Missing recipe ingredients export in one tap and stay grouped under their
+                    dish—such as For Lumpiang Shanghai (0/14)—ready to tick off across stalls.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="screens" className="story-section" aria-labelledby="settings-heading">
+            <div className="story-split-head">
+              <h2 id="settings-heading" className="story-heading">
+                Controls built for evening cooking
+              </h2>
+              <p className="story-copy">
+                Personalize your Kusinero greeting, switch to Warm Dark Mode, keep the screen awake
+                while cooking, and inspect every screen from the v1.0.0 release.
+              </p>
+            </div>
+
+            <div className="settings-split">
+              <dl className="settings-dl">
+                {SETTINGS_LIST.map((setting) => (
+                  <div key={setting.name} className="settings-row">
+                    <dt>{setting.name}</dt>
+                    <dd>{setting.detail}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="settings-phones">
+                <PhoneFrame screenshot={SCREENSHOTS.settings} onOpen={handleOpenScreenshot} />
+              </div>
+            </div>
+
+            <div className="contact-strip-wrap">
+              <div className="contact-strip-header">
+                <div className="contact-strip-titles">
+                  <h3 className="contact-strip-title">All 9 Android screens</h3>
+                  <p className="contact-strip-hint">
+                    Select any screen to inspect it full size with keyboard or tap controls.
+                  </p>
+                </div>
+
+                <div className="filmstrip-controls" aria-label="Scroll Android screens">
+                  <button
+                    type="button"
+                    className="filmstrip-nav-btn"
+                    onClick={() => handleScrollFilmstrip(-1)}
+                    disabled={!filmstripScroll.left}
+                    aria-label="Scroll screens left"
+                  >
+                    <ChevronLeft size={18} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    className="filmstrip-nav-btn"
+                    onClick={() => handleScrollFilmstrip(1)}
+                    disabled={!filmstripScroll.right}
+                    aria-label="Scroll screens right"
+                  >
+                    <ChevronRight size={18} aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+
+              <div
+                className="screen-filmstrip-shell"
+                data-fade-left={filmstripScroll.left ? 'true' : 'false'}
+                data-fade-right={filmstripScroll.right ? 'true' : 'false'}
+              >
+                <div
+                  ref={filmstripRef}
+                  className="screen-filmstrip"
+                  role="region"
+                  aria-label="All 9 Android screens filmstrip"
+                  onScroll={updateFilmstripScroll}
+                >
+                  <div className="screen-filmstrip-track">
+                    {ALL_SCREENSHOTS.map((shot) => (
+                      <button
+                        key={shot.id}
+                        type="button"
+                        className="screen-filmstrip-item"
+                        onClick={() => handleOpenScreenshot(shot)}
+                      >
+                        <span className="screen-filmstrip-frame">
+                          <picture>
+                            <source type="image/webp" srcSet={shot.srcSet} sizes="168px" />
+                            <img
+                              src={shot.fallbackSrc}
+                              alt={shot.alt}
+                              className="screen-filmstrip-img"
+                              loading="lazy"
+                              decoding="async"
+                              width="1220"
+                              height="2712"
+                            />
+                          </picture>
+                        </span>
+                        <span className="screen-filmstrip-meta">
+                          <span className="screen-filmstrip-tag">{shot.tag}</span>
+                          <span className="screen-filmstrip-title">{shot.title}</span>
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="install" className="install-closing" aria-labelledby="install-heading">
+            <div className="install-slab">
+              <div className="install-main">
+                <h2 id="install-heading" className="install-heading">
+                  Install Lutong Bahay on Android
+                </h2>
+                <p className="install-lead">
+                  No account sign-up, no ads, and full offline use once installed. Distributed
+                  directly as an APK while not yet listed on Google Play.
+                </p>
+                <a href={APK_DOWNLOAD_URL} download={APK_FILENAME} className="install-cta">
+                  Download Lutong Bahay APK ({APK_SIZE_LABEL})
+                </a>
+                <div className="install-meta-row">
+                  <PalayokIcon size={22} animated={false} />
+                  <p className="install-meta">
+                    {APK_FILENAME} · {APP_VERSION} · {APK_SIZE_LABEL} · Android only · Kotlin +
+                    local SQLite
+                  </p>
+                </div>
+              </div>
+
+              <div className="install-guide">
+                <h3 className="install-guide-title">How to install the APK</h3>
+                <ol className="install-step-list">
+                  <li className="install-step-item">
+                    <span className="install-step-num" aria-hidden="true">
+                      1
+                    </span>
+                    <span>
+                      Download {APK_FILENAME} ({APK_SIZE_LABEL}) directly to your Android phone.
+                    </span>
+                  </li>
+                  <li className="install-step-item">
+                    <span className="install-step-num" aria-hidden="true">
+                      2
+                    </span>
+                    <span>
+                      Open the file and allow your browser or file manager to install unknown apps
+                      when prompted.
+                    </span>
+                  </li>
+                  <li className="install-step-item">
+                    <span className="install-step-num" aria-hidden="true">
+                      3
+                    </span>
+                    <span>
+                      Confirm any standard Google Play Protect check for direct APKs, then open
+                      Lutong Bahay offline.
+                    </span>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </section>
+        </div>
       </main>
-      <Footer />
+
+      <footer className="site-footer">
+        <span>Lutong Bahay · Offline Filipino Recipe Inventory for Android</span>
+        <nav className="footer-nav" aria-label="Footer navigation">
+          <a href="#top">Top</a>
+          <a href="#kitchen-demo">Demo</a>
+          <a href="#screens">All screens</a>
+          <a href="#install">Download APK</a>
+        </nav>
+      </footer>
 
       <LightboxModal
         items={ALL_SCREENSHOTS}
@@ -71,6 +526,6 @@ export default function App() {
         onClose={handleCloseLightbox}
         onNavigate={setLightboxIndex}
       />
-    </MotionConfig>
+    </>
   );
 }

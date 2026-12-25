@@ -1,0 +1,17 @@
+[
+  ["scroll", "#kitchen-workbench"],
+  ["tap", "#wb-pick-btn"],
+  ["tap", "#wb-sync-palengke"],
+  ["see", "#wb-sync-feedback", "Added"],
+  ["tap", ".wb-step-list li:first-child .wb-step-btn"],
+  ["see", "#wb-step-count", "1 of"],
+  ["tap", "#palengke-quick-add"],
+  ["type", "Patis"],
+  ["tap", "#wb-palengke-add"],
+  ["see", "#wb-palengke-feedback", "Patis"],
+  ["scroll", "#top"],
+  ["tap", ".hero-device-primary .phone-screen-btn"],
+  ["see", ".lightbox-dialog", "Recipe Inventory"],
+  ["key", "Escape"],
+  ["see", ".hero-device-primary .phone-screen-btn:focus"]
+]

@@ -1,37 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { EASE_OUT_EDITORIAL, SPRING_GENTLE } from './MotionPrimitives';
 
-const slideVariants = {
-  enter: (direction) => ({
-    opacity: 0,
-    x: direction > 0 ? 44 : direction < 0 ? -44 : 0,
-    scale: 0.97,
-  }),
-  center: {
-    opacity: 1,
-    x: 0,
-    scale: 1,
-    transition: {
-      duration: 0.28,
-      ease: EASE_OUT_EDITORIAL,
-    },
-  },
-  exit: (direction) => ({
-    opacity: 0,
-    x: direction > 0 ? -44 : direction < 0 ? 44 : 0,
-    scale: 0.97,
-    transition: {
-      duration: 0.22,
-      ease: EASE_OUT_EDITORIAL,
-    },
-  }),
-};
+const FOCUSABLE_SELECTOR =
+  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export default function LightboxModal({ items, currentIndex, onClose, onNavigate }) {
+  const dialogRef = useRef(null);
   const closeBtnRef = useRef(null);
-  const [direction, setDirection] = useState(0);
   const isOpen = currentIndex !== null && Boolean(items[currentIndex]);
 
   useEffect(() => {
@@ -43,15 +18,52 @@ export default function LightboxModal({ items, currentIndex, onClose, onNavigate
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
+    const backgroundNodes = Array.from(
+      document.querySelectorAll('.skip-link, main, footer')
+    );
+    const previousInert = backgroundNodes.map((node) => ({
+      node,
+      inert: Boolean(node.inert),
+      ariaHidden: node.getAttribute('aria-hidden'),
+    }));
+
+    for (const node of backgroundNodes) {
+      node.inert = true;
+      node.setAttribute('aria-hidden', 'true');
+    }
+
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
+        event.preventDefault();
         onClose();
       } else if (event.key === 'ArrowRight') {
-        setDirection(1);
+        event.preventDefault();
         onNavigate((currentIndex + 1) % items.length);
       } else if (event.key === 'ArrowLeft') {
-        setDirection(-1);
+        event.preventDefault();
         onNavigate((currentIndex - 1 + items.length) % items.length);
+      } else if (event.key === 'Tab' && dialogRef.current) {
+        const focusables = Array.from(
+          dialogRef.current.querySelectorAll(FOCUSABLE_SELECTOR)
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey) {
+          if (
+            document.activeElement === first ||
+            !dialogRef.current.contains(document.activeElement)
+          ) {
+            event.preventDefault();
+            last.focus();
+          }
+        } else if (
+          document.activeElement === last ||
+          !dialogRef.current.contains(document.activeElement)
+        ) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -59,119 +71,91 @@ export default function LightboxModal({ items, currentIndex, onClose, onNavigate
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = previousOverflow;
+      for (const { node, inert, ariaHidden } of previousInert) {
+        node.inert = inert;
+        if (ariaHidden === null) {
+          node.removeAttribute('aria-hidden');
+        } else {
+          node.setAttribute('aria-hidden', ariaHidden);
+        }
+      }
       if (previouslyFocused instanceof HTMLElement) {
         previouslyFocused.focus();
       }
     };
   }, [isOpen, currentIndex, items.length, onClose, onNavigate]);
 
-  const activeItem = isOpen ? items[currentIndex] : null;
+  if (!isOpen) return null;
 
-  const handlePrev = () => {
-    if (!isOpen) return;
-    setDirection(-1);
-    onNavigate((currentIndex - 1 + items.length) % items.length);
-  };
-
-  const handleNext = () => {
-    if (!isOpen) return;
-    setDirection(1);
-    onNavigate((currentIndex + 1) % items.length);
-  };
+  const activeItem = items[currentIndex];
 
   return (
-    <AnimatePresence>
-      {isOpen && activeItem ? (
-        <motion.div
-          className="lightbox-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="lightbox-title"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.22 }}
-          onClick={(event) => {
-            if (event.target === event.currentTarget) onClose();
-          }}
-        >
-          <motion.div
-            className="lightbox-dialog"
-            initial={{ opacity: 0, scale: 0.94, y: 16 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 12 }}
-            transition={SPRING_GENTLE}
+    <div
+      className="lightbox-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-title"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div className="lightbox-dialog" ref={dialogRef}>
+        <div className="lightbox-topbar">
+          <div className="lightbox-title-group">
+            <h3 id="lightbox-title">{activeItem.title}</h3>
+            <span className="lightbox-counter">
+              {currentIndex + 1} / {items.length}
+            </span>
+          </div>
+          <button
+            ref={closeBtnRef}
+            type="button"
+            className="lightbox-icon-btn"
+            onClick={onClose}
+            aria-label="Close screenshot preview"
           >
-            <div className="lightbox-topbar">
-              <div className="lightbox-title-group">
-                <span className="gallery-tag">{activeItem.tag}</span>
-                <h3 id="lightbox-title">{activeItem.title}</h3>
-                <span className="lightbox-counter">
-                  {currentIndex + 1} / {items.length}
-                </span>
-              </div>
-              <button
-                ref={closeBtnRef}
-                type="button"
-                className="icon-btn"
-                onClick={onClose}
-                aria-label="Close screenshot preview"
-              >
-                <X size={20} />
-              </button>
-            </div>
+            <X size={20} aria-hidden="true" />
+          </button>
+        </div>
 
-            <div className="lightbox-stage">
-              <button
-                type="button"
-                className="lightbox-nav-btn"
-                onClick={handlePrev}
-                aria-label="Previous screenshot"
-              >
-                <ChevronLeft size={20} />
-              </button>
+        <div className="lightbox-stage">
+          <button
+            type="button"
+            className="lightbox-icon-btn"
+            onClick={() => onNavigate((currentIndex - 1 + items.length) % items.length)}
+            aria-label="Previous screenshot"
+          >
+            <ChevronLeft size={20} aria-hidden="true" />
+          </button>
 
-              <div className="lightbox-img-stage">
-                <AnimatePresence mode="wait" custom={direction} initial={false}>
-                  <motion.div
-                    key={activeItem.id}
-                    className="lightbox-img-wrap"
-                    custom={direction}
-                    variants={slideVariants}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                  >
-                    <img src={activeItem.src} alt={activeItem.alt} />
-                  </motion.div>
-                </AnimatePresence>
-              </div>
+          <div className="lightbox-img-stage">
+            <picture>
+              {activeItem.fullSrc ? (
+                <source type="image/webp" srcSet={activeItem.fullSrc} />
+              ) : null}
+              <img
+                src={activeItem.fallbackSrc || activeItem.src}
+                alt={activeItem.alt}
+                width="1220"
+                height="2712"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
+          </div>
 
-              <button
-                type="button"
-                className="lightbox-nav-btn"
-                onClick={handleNext}
-                aria-label="Next screenshot"
-              >
-                <ChevronRight size={20} />
-              </button>
-            </div>
+          <button
+            type="button"
+            className="lightbox-icon-btn"
+            onClick={() => onNavigate((currentIndex + 1) % items.length)}
+            aria-label="Next screenshot"
+          >
+            <ChevronRight size={20} aria-hidden="true" />
+          </button>
+        </div>
 
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.p
-                key={`${activeItem.id}-caption`}
-                className="lightbox-caption"
-                initial={{ opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
-                transition={{ duration: 0.2 }}
-              >
-                {activeItem.caption}
-              </motion.p>
-            </AnimatePresence>
-          </motion.div>
-        </motion.div>
-      ) : null}
-    </AnimatePresence>
+        <p className="lightbox-caption">{activeItem.caption}</p>
+      </div>
+    </div>
   );
 }

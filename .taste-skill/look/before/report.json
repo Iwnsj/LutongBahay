@@ -1,0 +1,320 @@
+{
+ "format": "taste-look/1",
+ "kind": "software",
+ "views": [
+  {
+   "height": 900,
+   "width": 1440,
+   "reduced": false,
+   "scroll": 5816,
+   "firstBytes": 722408,
+   "samples": 68,
+   "shape": {
+    "type": [
+     62,
+     800,
+     106,
+     -20
+    ],
+    "fill": [
+     180,
+     71,
+     36
+    ],
+    "menu": [
+     [
+      11,
+      2,
+      12,
+      4
+     ],
+     [
+      36,
+      2,
+      6,
+      4
+     ],
+     [
+      42,
+      2,
+      8,
+      4
+     ],
+     [
+      51,
+      2,
+      6,
+      4
+     ],
+     [
+      57,
+      2,
+      5,
+      4
+     ],
+     [
+      74,
+      2,
+      3,
+      4
+     ],
+     [
+      77,
+      2,
+      11,
+      4
+     ]
+    ],
+    "heading": [
+     11,
+     34,
+     39,
+     7
+    ],
+    "media": [
+     62,
+     22,
+     16,
+     55
+    ],
+    "action": [
+     62,
+     22,
+     16,
+     55
+    ],
+    "rhythm": [
+     83,
+     86,
+     143,
+     83,
+     231,
+     90
+    ],
+    "tones": [
+     31,
+     31,
+     31,
+     31,
+     29,
+     30,
+     31,
+     29,
+     31,
+     29,
+     26,
+     30,
+     30,
+     27,
+     30,
+     29,
+     27,
+     29,
+     31,
+     31,
+     31,
+     30,
+     29,
+     31
+    ],
+    "accent": null
+   },
+   "controls": 42,
+   "findings": [
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "#panel-browse > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Computed colors give 4.32:1 against the nearest solid surface. Inspect actual pixels, aim for 4.5:1."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#features > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#how-it-works > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#preview > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "triplet",
+     "where": "#features > div:nth-of-type(1) > div:nth-of-type(2)",
+     "what": "Three equal blocks. Could the work or a comparison explain this better?"
+    },
+    {
+     "level": "review",
+     "code": "triplet",
+     "where": "#install > div:nth-of-type(1) > div:nth-of-type(3)",
+     "what": "Three equal blocks. Could the work or a comparison explain this better?"
+    }
+   ],
+   "counts": {
+    "contrast": 1,
+    "eyebrow": 4,
+    "triplet": 2
+   },
+   "inspectMs": 1456,
+   "image": "desktop.jpg",
+   "frames": [
+    0,
+    723,
+    1447,
+    2170,
+    2893,
+    3616,
+    4340,
+    5063,
+    5816
+   ],
+   "elapsedMs": 3976
+  },
+  {
+   "height": 844,
+   "width": 390,
+   "reduced": false,
+   "scroll": 13309,
+   "firstBytes": 1766795,
+   "samples": 60,
+   "shape": {
+    "type": [
+     40,
+     800,
+     106,
+     -20
+    ],
+    "fill": [
+     180,
+     71,
+     36
+    ],
+    "heading": [
+     4,
+     23,
+     92,
+     5
+    ],
+    "media": [
+     22,
+     88,
+     45,
+     46
+    ],
+    "action": [
+     22,
+     88,
+     45,
+     46
+    ],
+    "rhythm": [
+     136,
+     154,
+     215,
+     147,
+     818,
+     165
+    ]
+   },
+   "controls": 39,
+   "findings": [
+    {
+     "level": "review",
+     "code": "touch",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Check tap area and spacing."
+    },
+    {
+     "level": "review",
+     "code": "touch",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(2)",
+     "what": "Check tap area and spacing."
+    },
+    {
+     "level": "review",
+     "code": "touch",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(3)",
+     "what": "Check tap area and spacing."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "#panel-browse > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Computed colors give 4.32:1 against the nearest solid surface. Inspect actual pixels, aim for 4.5:1."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#features > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "#how-it-works > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#how-it-works > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#preview > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "triplet",
+     "where": "#features > div:nth-of-type(1) > div:nth-of-type(2)",
+     "what": "Three equal blocks. Could the work or a comparison explain this better?"
+    }
+   ],
+   "counts": {
+    "touch": 3,
+    "contrast": 1,
+    "eyebrow": 4,
+    "headline": 1,
+    "triplet": 1
+   },
+   "inspectMs": 1224,
+   "image": "phone.jpg",
+   "frames": [
+    0,
+    2662,
+    5324,
+    7985,
+    10647,
+    13309
+   ],
+   "elapsedMs": 2852
+  }
+ ],
+ "readyMs": 329,
+ "sampledMs": 7157,
+ "elapsedMs": 7503,
+ "overview": "overview.jpg"
+}

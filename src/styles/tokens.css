@@ -1,108 +1,60 @@
 :root {
-  /* Core Surfaces — Warm Light Mode (Default, sampled from app screenshots) */
-  --bg-page: #fffbf7;
-  --bg-surface: #ffffff;
-  --bg-surface-soft: #faf5ef;
-  --bg-peach: #f6e9de;
-  --bg-peach-strong: #efe0d2;
-  --bg-navbar: rgba(255, 251, 247, 0.88);
+  /* Palette sampled from the real Lutong Bahay Android screens (1242–1250) */
+  --paper: #fcf9f4;
+  --surface: #f3ece2;
+  --surface-raised: #ffffff;
+  --screen-bg: #fffbf7;
+  --ink: #231b16;
+  --ink-soft: #56473e;
+  --warm-cream: #e2d7cb;
+  --line: #dfd4c6;
+  --line-strong: #c8b8a6;
+  --line-dark: rgba(252, 249, 244, 0.16);
+  --line-dark-strong: rgba(252, 249, 244, 0.24);
+  --menu-hover-dark: rgba(252, 249, 244, 0.14);
 
-  /* Borders */
-  --border-subtle: #e9ded3;
-  --border-strong: #d9c8b8;
+  /* Brand terracotta & category tones (all verified >= 5.3:1 contrast) */
+  --mark: #a83e1e;
+  --mark-hover: #8e3216;
+  --mark-tint: #f6e4dc;
+  --button-color: #a83e1e;
+  --button-text: #ffffff;
 
-  /* Text */
-  --text-primary: #2d221c;
-  --text-secondary: #6c5b50;
-  --text-muted: #847266;
-  --text-on-terracotta: #ffffff;
-  --text-on-butter: #2e241e;
+  --merienda-bg: #f6e4b4;
+  --merienda-ink: #4a350e;
+  --merienda-border: #c9a75a;
+  --merienda-hover: #f1d997;
+  --sabaw-bg: #dcece0;
+  --sabaw-ink: #1e462a;
+  --sabaw-border: #aac9b2;
+  --ulam-bg: #f7dfd7;
+  --ulam-ink: #7d2c15;
 
-  /* Brand & Accent Colors */
-  --terracotta: #b44724;
-  --terracotta-hover: #983a1c;
-  --terracotta-soft: #f9e0da;
-  --butter: #fce6ae;
-  --butter-hover: #f8da8d;
-  --butter-soft: #fdf2d4;
-  --sage: #456b3c;
-  --sage-soft: #dceee0;
+  /* Device frame & overlays */
+  --bezel: #221a16;
+  --bezel-edge: #3d3029;
+  --inspect-bg: rgba(35, 27, 22, 0.88);
+  --backdrop-scrim: rgba(24, 18, 15, 0.78);
 
-  /* Category Pills */
-  --pill-merienda-bg: #fce7b4;
-  --pill-merienda-text: #5b4517;
-  --pill-sabaw-bg: #dceee0;
-  --pill-sabaw-text: #275334;
-  --pill-ulam-bg: #f9e0da;
-  --pill-ulam-text: #8c351c;
+  /* Elevation & shadows */
+  --shadow-device: 0 22px 46px rgba(35, 27, 22, 0.14), 0 4px 12px rgba(35, 27, 22, 0.07);
+  --shadow-filmstrip: 0 12px 26px rgba(35, 27, 22, 0.14);
+  --shadow-card: 0 10px 28px rgba(35, 27, 22, 0.06);
+  --shadow-drawer: 0 12px 32px rgba(24, 18, 15, 0.22);
+  --shadow-cta: 0 10px 26px rgba(0, 0, 0, 0.18);
+  --shadow-lightbox: 0 24px 64px rgba(0, 0, 0, 0.35);
+  --shadow-btn-rest: inset 0 0.11em 0.08em -0.04em rgb(255 255 255 / 0.34),
+    inset 0 -0.16em 0.1em -0.04em rgb(0 0 0 / 0.24),
+    0 0.13em 0.24em rgb(35 27 22 / 0.16);
+  --shadow-btn-hover: inset 0 0.12em 0.12em -0.03em rgb(255 255 255 / 0.36),
+    inset 0 -0.18em 0.1em -0.04em rgb(0 0 0 / 0.25),
+    0 0.22em 0.28em rgb(35 27 22 / 0.2);
 
-  /* Phone Frame */
-  --phone-bezel: #2c221d;
-  --phone-bezel-ring: #443730;
-  --phone-screen-bg: #fffbf7;
-
-  /* Elevation */
-  --shadow-xs: 0 2px 8px rgba(59, 34, 18, 0.05);
-  --shadow-sm: 0 6px 18px rgba(59, 34, 18, 0.07);
-  --shadow-md: 0 14px 36px rgba(59, 34, 18, 0.11);
-  --shadow-phone: 0 22px 48px rgba(45, 26, 15, 0.18), 0 4px 12px rgba(45, 26, 15, 0.09);
-
-  /* Typography */
-  --font-display: 'Nunito', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  /* Typography — Instrument Sans linked via public/font.css */
+  --font-sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
 
   /* Radii */
-  --radius-sm: 12px;
-  --radius-md: 18px;
-  --radius-lg: 24px;
-  --radius-xl: 30px;
-  --radius-pill: 9999px;
-
-  /* Layout */
-  --container-max: 1180px;
-  --nav-height: 74px;
-}
-
-[data-theme='dark'] {
-  /* Warm Dark Mode — Comfortable for evening cooking */
-  --bg-page: #181310;
-  --bg-surface: #231c18;
-  --bg-surface-soft: #2a211c;
-  --bg-peach: #2e231d;
-  --bg-peach-strong: #392b23;
-  --bg-navbar: rgba(24, 19, 16, 0.88);
-
-  --border-subtle: #3b2f28;
-  --border-strong: #524238;
-
-  --text-primary: #faf3eb;
-  --text-secondary: #c9b9ac;
-  --text-muted: #a69588;
-  --text-on-terracotta: #fffaf6;
-  --text-on-butter: #231914;
-
-  --terracotta: #d46540;
-  --terracotta-hover: #e27854;
-  --terracotta-soft: #43261d;
-  --butter: #ecc977;
-  --butter-hover: #f3d58c;
-  --butter-soft: #3a301e;
-  --sage: #8bc280;
-  --sage-soft: #233625;
-
-  --pill-merienda-bg: #45371c;
-  --pill-merienda-text: #fae0a2;
-  --pill-sabaw-bg: #223828;
-  --pill-sabaw-text: #b7e4c2;
-  --pill-ulam-bg: #45261e;
-  --pill-ulam-text: #f9bfb1;
-
-  --phone-bezel: #120e0c;
-  --phone-bezel-ring: #4d3e35;
-  --phone-screen-bg: #1e1815;
-
-  --shadow-xs: 0 2px 8px rgba(0, 0, 0, 0.28);
-  --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.34);
-  --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.42);
-  --shadow-phone: 0 24px 54px rgba(0, 0, 0, 0.56), 0 0 0 1px rgba(255, 232, 210, 0.08);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
 }

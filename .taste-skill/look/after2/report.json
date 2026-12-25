@@ -1,0 +1,462 @@
+{
+ "format": "taste-look/1",
+ "kind": "software",
+ "views": [
+  {
+   "height": 900,
+   "width": 1440,
+   "reduced": false,
+   "scroll": 6871,
+   "firstBytes": 416641,
+   "assetBytes": 416641,
+   "samples": 124,
+   "shape": {
+    "type": [
+     59,
+     520,
+     104,
+     0
+    ],
+    "fill": [
+     168,
+     62,
+     30
+    ],
+    "bands": [
+     0,
+     947,
+     1147,
+     2906,
+     4131,
+     5073,
+     5934,
+     7222
+    ],
+    "menu": [
+     [
+      60,
+      7,
+      13,
+      3
+     ],
+     [
+      82,
+      6,
+      3,
+      5
+     ],
+     [
+      87,
+      6,
+      5,
+      5
+     ],
+     [
+      93,
+      6,
+      3,
+      5
+     ]
+    ],
+    "heading": [
+     60,
+     59,
+     36,
+     7
+    ],
+    "media": [
+     21,
+     12,
+     19,
+     69
+    ],
+    "action": [
+     21,
+     12,
+     19,
+     69
+    ],
+    "rhythm": [
+     92
+    ],
+    "tones": [
+     30,
+     28,
+     29,
+     30,
+     31,
+     31,
+     30,
+     27,
+     28,
+     30,
+     31,
+     31,
+     30,
+     27,
+     28,
+     29,
+     29,
+     31,
+     31,
+     28,
+     29,
+     29,
+     28,
+     31
+    ],
+    "accent": null
+   },
+   "controls": 66,
+   "findings": [
+    {
+     "level": "fix",
+     "code": "task",
+     "where": "step 7 (tap)",
+     "what": "Use a local control. Links, files, password fields and submissions are excluded."
+    }
+   ],
+   "counts": {},
+   "inspectMs": 544,
+   "image": "desktop.jpg",
+   "frames": [
+    0,
+    429,
+    859,
+    1288,
+    1718,
+    2147,
+    2577,
+    3006,
+    3436,
+    3865,
+    4294,
+    4724,
+    5153,
+    5583,
+    6012,
+    6442,
+    6871
+   ],
+   "elapsedMs": 3812,
+   "task": {
+    "steps": 13,
+    "completed": 6,
+    "checkpoints": [
+     4
+    ]
+   }
+  },
+  {
+   "height": 844,
+   "width": 390,
+   "reduced": false,
+   "scroll": 12549,
+   "firstBytes": 416641,
+   "assetBytes": 416641,
+   "samples": 117,
+   "shape": {
+    "type": [
+     35,
+     520,
+     104,
+     0
+    ],
+    "fill": [
+     168,
+     62,
+     30
+    ],
+    "bands": [
+     0,
+     974,
+     1186,
+     4464,
+     6375,
+     7827,
+     9321,
+     12600
+    ],
+    "menu": [
+     [
+      5,
+      2,
+      40,
+      5
+     ],
+     [
+      75,
+      2,
+      20,
+      5
+     ]
+    ],
+    "heading": [
+     5,
+     75,
+     90,
+     4
+    ],
+    "media": [
+     23,
+     13,
+     54,
+     56
+    ],
+    "action": [
+     23,
+     13,
+     54,
+     56
+    ],
+    "rhythm": [
+     110
+    ]
+   },
+   "controls": 64,
+   "findings": [
+    {
+     "level": "fix",
+     "code": "task",
+     "where": "step 7 (tap)",
+     "what": "Use a local control. Links, files, password fields and submissions are excluded."
+    }
+   ],
+   "counts": {},
+   "inspectMs": 521,
+   "image": "phone.jpg",
+   "frames": [
+    0,
+    1141,
+    2282,
+    3422,
+    4563,
+    5704,
+    6845,
+    7986,
+    9127,
+    10267,
+    11408,
+    12549
+   ],
+   "elapsedMs": 3815,
+   "task": {
+    "steps": 13,
+    "completed": 6,
+    "checkpoints": [
+     4
+    ]
+   }
+  },
+  {
+   "height": 768,
+   "width": 1024,
+   "reduced": false,
+   "scroll": 6984,
+   "firstBytes": 416641,
+   "assetBytes": 416641,
+   "samples": 124,
+   "shape": {
+    "type": [
+     42,
+     520,
+     104,
+     0
+    ],
+    "fill": [
+     168,
+     62,
+     30
+    ],
+    "menu": [
+     [
+      60,
+      6,
+      17,
+      4
+     ],
+     [
+      79,
+      5,
+      5,
+      6
+     ],
+     [
+      85,
+      5,
+      6,
+      6
+     ],
+     [
+      93,
+      5,
+      4,
+      6
+     ]
+    ],
+    "heading": [
+     60,
+     58,
+     36,
+     6
+    ],
+    "media": [
+     17,
+     10,
+     27,
+     80
+    ],
+    "action": [
+     17,
+     10,
+     27,
+     80
+    ],
+    "rhythm": [
+     101
+    ]
+   },
+   "controls": 66,
+   "findings": [],
+   "counts": {},
+   "inspectMs": 442,
+   "image": "1024x768.jpg",
+   "elapsedMs": 489
+  },
+  {
+   "height": 1024,
+   "width": 768,
+   "reduced": false,
+   "scroll": 7353,
+   "firstBytes": 416641,
+   "assetBytes": 416641,
+   "samples": 124,
+   "shape": {
+    "type": [
+     35,
+     520,
+     104,
+     0
+    ],
+    "fill": [
+     168,
+     62,
+     30
+    ],
+    "menu": [
+     [
+      60,
+      4,
+      21,
+      3
+     ],
+     [
+      84,
+      3,
+      6,
+      4
+     ],
+     [
+      92,
+      3,
+      8,
+      4
+     ]
+    ],
+    "heading": [
+     60,
+     40,
+     36,
+     4
+    ],
+    "media": [
+     13,
+     6,
+     36,
+     60
+    ],
+    "action": [
+     13,
+     6,
+     36,
+     60
+    ],
+    "rhythm": [
+     72
+    ]
+   },
+   "controls": 66,
+   "findings": [],
+   "counts": {},
+   "inspectMs": 471,
+   "image": "768x1024.jpg",
+   "elapsedMs": 521
+  },
+  {
+   "height": 720,
+   "width": 320,
+   "reduced": true,
+   "scroll": 13308,
+   "firstBytes": 416641,
+   "assetBytes": 416641,
+   "samples": 117,
+   "shape": {
+    "type": [
+     32,
+     520,
+     104,
+     0
+    ],
+    "menu": [
+     [
+      6,
+      3,
+      49,
+      6
+     ],
+     [
+      70,
+      3,
+      24,
+      6
+     ]
+    ],
+    "heading": [
+     6,
+     87,
+     88,
+     5
+    ],
+    "media": [
+     17,
+     15,
+     66,
+     65
+    ],
+    "action": [
+     17,
+     15,
+     66,
+     65
+    ],
+    "rhythm": [
+     132
+    ]
+   },
+   "controls": 64,
+   "findings": [],
+   "counts": {},
+   "inspectMs": 490,
+   "image": "320x720.jpg",
+   "elapsedMs": 500
+  }
+ ],
+ "readyMs": 377,
+ "sampledMs": 10277,
+ "elapsedMs": 11117,
+ "page": "page.jpg",
+ "overview": "overview.jpg",
+ "taskSheets": [
+  "task-1.jpg"
+ ]
+}
