@@ -1,4 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 import { ChevronLeft, ChevronRight, Menu, X } from 'lucide-react';
 import PalayokIcon from './components/PalayokIcon';
 import PhoneFrame from './components/PhoneFrame';
@@ -12,14 +15,357 @@ import {
 } from './data/appData';
 import { APK_DOWNLOAD_URL, APK_FILENAME, APK_SIZE_LABEL, APP_VERSION } from './config';
 
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
 export default function App() {
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [filmstripScroll, setFilmstripScroll] = useState({ left: false, right: true });
 
+  const containerRef = useRef(null);
   const navRef = useRef(null);
   const menuToggleRef = useRef(null);
   const filmstripRef = useRef(null);
+  const filmstripTrackRef = useRef(null);
+  const filmstripTriggerRef = useRef(null);
+
+  const updateFilmstripScroll = useCallback(() => {
+    const trigger = filmstripTriggerRef.current;
+    if (trigger) {
+      const nextLeft = trigger.progress > 0.01;
+      const nextRight = trigger.progress < 0.99;
+      setFilmstripScroll((prev) =>
+        prev.left === nextLeft && prev.right === nextRight
+          ? prev
+          : { left: nextLeft, right: nextRight }
+      );
+      return;
+    }
+
+    const el = filmstripRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    const nextLeft = el.scrollLeft > 4;
+    const nextRight = maxScroll - el.scrollLeft > 4;
+    setFilmstripScroll((prev) =>
+      prev.left === nextLeft && prev.right === nextRight
+        ? prev
+        : { left: nextLeft, right: nextRight }
+    );
+  }, []);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add(
+        {
+          isDesktop: '(min-width: 900px)',
+          isMobile: '(max-width: 899px)',
+          reduceMotion: '(prefers-reduced-motion: reduce)',
+        },
+        (context) => {
+          const { isDesktop, reduceMotion } = context.conditions;
+          if (reduceMotion) return undefined;
+
+          let cancelled = false;
+          let refreshTimer = 0;
+          let refreshRaf = 0;
+
+          const scheduleRefresh = () => {
+            if (cancelled) return;
+            window.clearTimeout(refreshTimer);
+            refreshTimer = window.setTimeout(() => {
+              if (cancelled) return;
+              window.cancelAnimationFrame(refreshRaf);
+              refreshRaf = window.requestAnimationFrame(() => {
+                if (!cancelled) {
+                  ScrollTrigger.refresh();
+                }
+              });
+            }, 120);
+          };
+
+          const peekPhone = containerRef.current?.querySelector('#top .hero-phone-peek');
+          const filmstripEl = filmstripRef.current;
+          const filmstripTrackEl = filmstripTrackRef.current;
+
+          peekPhone?.classList.add('is-revealing');
+
+          // 1. Hero opening — gentle above-the-fold stagger on load
+          const heroTl = gsap.timeline({
+            defaults: { duration: 0.72, ease: 'power3.out' },
+            onComplete: () => {
+              peekPhone?.classList.remove('is-revealing');
+            },
+          });
+
+          heroTl
+            .addLabel('copy', 0.04)
+            .from(
+              '#top .hero-title',
+              {
+                autoAlpha: 0,
+                y: 20,
+                clearProps: 'transform,opacity,visibility',
+              },
+              'copy'
+            )
+            .from(
+              '#top .hero-lead',
+              {
+                autoAlpha: 0,
+                y: 16,
+                duration: 0.64,
+                clearProps: 'transform,opacity,visibility',
+              },
+              'copy+=0.1'
+            )
+            .from(
+              '#top .hero-actions > a',
+              {
+                autoAlpha: 0,
+                y: 14,
+                duration: 0.58,
+                stagger: 0.09,
+                clearProps: 'transform,opacity,visibility',
+              },
+              'copy+=0.2'
+            )
+            .from(
+              '#top .hero-facts',
+              {
+                autoAlpha: 0,
+                y: 10,
+                duration: 0.54,
+                clearProps: 'transform,opacity,visibility',
+              },
+              'copy+=0.32'
+            )
+            .addLabel('phones', 'copy+=0.14')
+            .from(
+              '#top .hero-phone-main',
+              {
+                autoAlpha: 0,
+                y: 24,
+                scale: 0.975,
+                duration: 0.82,
+                clearProps: 'transform,opacity,visibility',
+              },
+              'phones'
+            )
+            .from(
+              '#top .hero-phone-peek',
+              {
+                autoAlpha: 0,
+                y: 28,
+                x: 10,
+                scale: 0.965,
+                duration: 0.85,
+                clearProps: 'transform,opacity,visibility',
+              },
+              'phones+=0.12'
+            );
+
+          // 1b. Hero subtle vertical parallax offset on inner phone wrappers (desktop only)
+          if (isDesktop) {
+            const heroParallaxTl = gsap.timeline({
+              scrollTrigger: {
+                trigger: '#top',
+                start: 'top top',
+                end: 'bottom top',
+                scrub: 0.8,
+                invalidateOnRefresh: true,
+              },
+            });
+
+            heroParallaxTl
+              .to('#top .hero-phone-parallax-main', { y: -20, ease: 'none' }, 0)
+              .to('#top .hero-phone-parallax-peek', { y: 24, ease: 'none' }, 0);
+          }
+
+          // 2. Offline by default — subtle scroll reveal (top-to-bottom order)
+          const offlineTl = gsap.timeline({
+            defaults: { duration: 0.68, ease: 'power3.out' },
+            scrollTrigger: {
+              trigger: '.offline-section',
+              start: 'top 85%',
+              once: true,
+            },
+          });
+
+          offlineTl
+            .from('.offline-section .story-heading', {
+              autoAlpha: 0,
+              y: 18,
+              clearProps: 'transform,opacity,visibility',
+            })
+            .from(
+              '.offline-section .story-copy',
+              {
+                autoAlpha: 0,
+                y: 14,
+                clearProps: 'transform,opacity,visibility',
+              },
+              '<0.1'
+            );
+
+          // 3. 9-screen gallery filmstrip items — crisp reveal on enter
+          const galleryTl = gsap.timeline({
+            defaults: { duration: 0.62, ease: 'power2.out' },
+            scrollTrigger: {
+              trigger: '.contact-strip-wrap',
+              start: 'top 85%',
+              once: true,
+            },
+          });
+
+          galleryTl
+            .from('.contact-strip-header', {
+              autoAlpha: 0,
+              y: 14,
+              clearProps: 'transform,opacity,visibility',
+            })
+            .from(
+              '.screen-filmstrip-item',
+              {
+                autoAlpha: 0,
+                y: 18,
+                scale: 0.98,
+                stagger: 0.055,
+                clearProps: 'transform,opacity,visibility',
+              },
+              '<0.1'
+            );
+
+          // 3b. 9-screen gallery horizontal scroll-scrub (desktop only; pinned wrapper stays static)
+          if (isDesktop && filmstripEl && filmstripTrackEl) {
+            filmstripEl.scrollLeft = 0;
+            filmstripEl.classList.add('is-scroll-scrubbed');
+
+            const getFilmstripDistance = () => {
+              const styles = window.getComputedStyle(filmstripEl);
+              const padX =
+                (parseFloat(styles.paddingLeft) || 0) + (parseFloat(styles.paddingRight) || 0);
+              return Math.max(0, filmstripTrackEl.scrollWidth - (filmstripEl.clientWidth - padX));
+            };
+
+            const syncScrubControls = (self) => {
+              const nextLeft = self.progress > 0.01;
+              const nextRight = self.progress < 0.99;
+              setFilmstripScroll((prev) =>
+                prev.left === nextLeft && prev.right === nextRight
+                  ? prev
+                  : { left: nextLeft, right: nextRight }
+              );
+            };
+
+            const filmstripScrubTl = gsap.timeline({
+              scrollTrigger: {
+                trigger: '.contact-strip-wrap',
+                start: 'center center',
+                end: () => `+=${Math.max(Math.round(getFilmstripDistance() * 1.15), 320)}`,
+                pin: true,
+                pinSpacing: true,
+                scrub: 0.75,
+                anticipatePin: 1,
+                invalidateOnRefresh: true,
+                onUpdate: syncScrubControls,
+                onRefresh: syncScrubControls,
+              },
+            });
+
+            filmstripScrubTl.to(filmstripTrackEl, {
+              x: () => -getFilmstripDistance(),
+              ease: 'none',
+            });
+
+            filmstripTriggerRef.current = filmstripScrubTl.scrollTrigger;
+            syncScrubControls(filmstripScrubTl.scrollTrigger);
+          }
+
+          // 4. Install closing slab & sideload steps
+          const installTl = gsap.timeline({
+            defaults: { duration: 0.68, ease: 'power3.out' },
+            scrollTrigger: {
+              trigger: '#install',
+              start: 'top 85%',
+              once: true,
+            },
+          });
+
+          installTl
+            .addLabel('slab', 0)
+            .from(
+              '#install .install-slab',
+              {
+                autoAlpha: 0,
+                y: 20,
+                scale: 0.988,
+                duration: 0.74,
+                clearProps: 'transform,opacity,visibility',
+              },
+              'slab'
+            )
+            .from(
+              '#install .install-main',
+              {
+                autoAlpha: 0,
+                y: 14,
+                duration: 0.6,
+                clearProps: 'transform,opacity,visibility',
+              },
+              'slab+=0.14'
+            )
+            .from(
+              '#install .install-guide-title, #install .install-step-item',
+              {
+                autoAlpha: 0,
+                y: 12,
+                duration: 0.54,
+                stagger: 0.07,
+                clearProps: 'transform,opacity,visibility',
+              },
+              'slab+=0.2'
+            );
+
+          // Refresh ScrollTrigger once pending images and fonts settle (debounced)
+          const images = Array.from(containerRef.current?.querySelectorAll('img') ?? []);
+          const pendingImages = images.filter((img) => !img.complete);
+          pendingImages.forEach((img) => {
+            img.addEventListener('load', scheduleRefresh, { once: true });
+            img.addEventListener('error', scheduleRefresh, { once: true });
+          });
+
+          const onWindowLoad = () => scheduleRefresh();
+          if (document.readyState !== 'complete') {
+            window.addEventListener('load', onWindowLoad, { once: true });
+          }
+
+          document.fonts?.ready.then(scheduleRefresh);
+
+          return () => {
+            cancelled = true;
+            window.clearTimeout(refreshTimer);
+            window.cancelAnimationFrame(refreshRaf);
+            pendingImages.forEach((img) => {
+              img.removeEventListener('load', scheduleRefresh);
+              img.removeEventListener('error', scheduleRefresh);
+            });
+            window.removeEventListener('load', onWindowLoad);
+            peekPhone?.classList.remove('is-revealing');
+            filmstripEl?.classList.remove('is-scroll-scrubbed');
+            filmstripTriggerRef.current = null;
+            updateFilmstripScroll();
+          };
+        },
+        containerRef
+      );
+
+      return () => mm.revert();
+    },
+    { scope: containerRef }
+  );
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -51,16 +397,6 @@ export default function App() {
     };
   }, [menuOpen]);
 
-  const updateFilmstripScroll = useCallback(() => {
-    const el = filmstripRef.current;
-    if (!el) return;
-    const maxScroll = el.scrollWidth - el.clientWidth;
-    setFilmstripScroll({
-      left: el.scrollLeft > 4,
-      right: maxScroll - el.scrollLeft > 4,
-    });
-  }, []);
-
   useEffect(() => {
     updateFilmstripScroll();
     window.addEventListener('resize', updateFilmstripScroll);
@@ -68,9 +404,28 @@ export default function App() {
   }, [updateFilmstripScroll]);
 
   const handleScrollFilmstrip = useCallback((direction) => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const trigger = filmstripTriggerRef.current;
+
+    if (trigger) {
+      const range = trigger.end - trigger.start;
+      if (range > 0) {
+        const step = Math.max(range / 3, 240);
+        const clampedBase = Math.min(Math.max(window.scrollY, trigger.start), trigger.end);
+        const targetY = Math.min(
+          Math.max(clampedBase + direction * step, trigger.start),
+          trigger.end
+        );
+        window.scrollTo({
+          top: targetY,
+          behavior: reduced ? 'auto' : 'smooth',
+        });
+        return;
+      }
+    }
+
     const el = filmstripRef.current;
     if (!el) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     el.scrollBy({
       left: direction * 368,
       behavior: reduced ? 'auto' : 'smooth',
@@ -92,7 +447,7 @@ export default function App() {
         Skip to content
       </a>
 
-      <main id="main-content">
+      <main id="main-content" ref={containerRef}>
         {/* Section 1: Opening */}
         <section id="top" className="hero-opening" aria-labelledby="page-title">
           <nav className="hero-nav" ref={navRef} aria-label="Primary navigation">
@@ -168,19 +523,23 @@ export default function App() {
             <div className="hero-stage">
               <div className="hero-phones">
                 <div className="hero-phone-main">
-                  <PhoneFrame
-                    screenshot={SCREENSHOTS.inventory}
-                    onOpen={handleOpenScreenshot}
-                    priority
-                  />
+                  <div className="hero-phone-parallax hero-phone-parallax-main">
+                    <PhoneFrame
+                      screenshot={SCREENSHOTS.inventory}
+                      onOpen={handleOpenScreenshot}
+                      priority
+                    />
+                  </div>
                 </div>
                 <div className="hero-phone-peek">
-                  <PhoneFrame
-                    screenshot={SCREENSHOTS.randomizerResult}
-                    onOpen={handleOpenScreenshot}
-                    priority
-                    sizes="(max-width: 860px) 180px, 220px"
-                  />
+                  <div className="hero-phone-parallax hero-phone-parallax-peek">
+                    <PhoneFrame
+                      screenshot={SCREENSHOTS.randomizerResult}
+                      onOpen={handleOpenScreenshot}
+                      priority
+                      sizes="(max-width: 860px) 180px, 220px"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
@@ -189,7 +548,7 @@ export default function App() {
 
         {/* Sections 2–8: Editorial 1280px Hairline Spine */}
         <div className="story-flow">
-          <section className="story-section" aria-labelledby="scope-heading">
+          <section className="story-section offline-section" aria-labelledby="scope-heading">
             <div className="story-split-head">
               <h2 id="scope-heading" className="story-heading">
                 Offline by default
@@ -418,7 +777,7 @@ export default function App() {
                   aria-label="All 9 Android screens filmstrip"
                   onScroll={updateFilmstripScroll}
                 >
-                  <div className="screen-filmstrip-track">
+                  <div ref={filmstripTrackRef} className="screen-filmstrip-track">
                     {ALL_SCREENSHOTS.map((shot) => (
                       <button
                         key={shot.id}

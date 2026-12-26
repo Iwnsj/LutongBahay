@@ -1588,3 +1588,45 @@
   text-align: center;
   line-height: 1.48;
 }
+
+/* ==========================================================================
+   12. GSAP Motion Performance Hints & Transition Guard
+   ========================================================================== */
+.hero-phone-parallax {
+  width: 100%;
+}
+
+.screen-filmstrip.is-scroll-scrubbed {
+  overflow-x: hidden;
+  scroll-snap-type: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #top .hero-title,
+  #top .hero-lead,
+  #top .hero-actions > a,
+  #top .hero-facts,
+  #top .hero-phone-main,
+  #top .hero-phone-peek,
+  .offline-section .story-heading,
+  .offline-section .story-copy,
+  .contact-strip-header,
+  .screen-filmstrip-item,
+  #install .install-slab,
+  #install .install-main,
+  #install .install-guide-title,
+  #install .install-step-item {
+    will-change: transform, opacity;
+  }
+}
+
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  #top .hero-phone-parallax,
+  .screen-filmstrip.is-scroll-scrubbed .screen-filmstrip-track {
+    will-change: transform;
+  }
+}
+
+.hero-phone-peek.is-revealing {
+  transition: none;
+}
